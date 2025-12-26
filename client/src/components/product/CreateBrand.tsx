@@ -2,7 +2,7 @@ import { Button, Flex } from 'antd';
 import { useState } from 'react';
 import { useCreateBrandMutation } from '../../redux/features/management/brandApi';
 import toastMessage from '../../lib/toastMessage';
-import { SpinnerIcon } from '@phosphor-icons/react';
+import { Spinner } from '@phosphor-icons/react';
 
 const CreateBrand = () => {
   const [createCategory, { isLoading }] = useCreateBrandMutation();
@@ -52,7 +52,7 @@ const CreateBrand = () => {
         disabled={isLoading}
         style={{ textTransform: 'uppercase', fontWeight: 'bold' }}
       >
-        {isLoading && <SpinnerIcon className='spin' weight='bold' />}
+        {isLoading && <Spinner className='spin' size={18} weight="bold" />}
         Create Brand
       </Button>
     </Flex>

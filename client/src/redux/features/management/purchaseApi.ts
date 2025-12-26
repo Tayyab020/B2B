@@ -27,7 +27,16 @@ const purchaseApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ['purchases']
     }),
+
+    updatePurchase: builder.mutation({
+      query: ({ id, payload }) => ({
+        url: `/purchases/${id}`,
+        method: 'PATCH',
+        body: payload
+      }),
+      invalidatesTags: ['purchases']
+    }),
   })
 })
 
-export const { useGetAllPurchasesQuery, useCreatePurchaseMutation, useDeletePurchaseMutation } = purchaseApi
+export const { useGetAllPurchasesQuery, useCreatePurchaseMutation, useDeletePurchaseMutation, useUpdatePurchaseMutation } = purchaseApi

@@ -126,6 +126,10 @@ class SaleControllers {
 
     restPayload.totalPrice = updatedPrice * updatedQuantity;
     restPayload.quantity = updatedQuantity;
+    // Update productPrice if price is provided
+    if (price) {
+      restPayload.productPrice = updatedPrice;
+    }
 
     const result = await this.services.update(req.params.id, restPayload);
 

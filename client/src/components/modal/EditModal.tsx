@@ -55,11 +55,6 @@ const EditModal = () => {
           <Button
             key='back'
             onClick={() => dispatch(toggleUpdateModel({ open: false, data: null }))}
-            style={{
-              background: 'rgba(255, 255, 255, 0.2)',
-              backdropFilter: 'blur(10px)',
-              border: '1px solid rgba(255, 255, 255, 0.3)',
-            }}
           >
             Close
           </Button>,

@@ -1,5 +1,6 @@
 import { Table, TableColumnsType } from 'antd';
 import generateDate from '../../utils/generateDate';
+import formatCurrency from '../../utils/formatCurrency';
 
 interface IData {
   _id: string;
@@ -28,6 +29,7 @@ const columns: TableColumnsType<any> = [
     key: 'totalRevenue',
     dataIndex: 'totalRevenue',
     align: 'right',
+    render: (value: number) => formatCurrency(value),
   },
 ];
 

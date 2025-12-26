@@ -1,4 +1,4 @@
-import { SpinnerIcon } from '@phosphor-icons/react';
+import { Spinner } from '@phosphor-icons/react';
 import { Button, Flex } from 'antd';
 import { FieldValues, useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
@@ -46,20 +46,9 @@ const RegisterPage = () => {
       align='center'
       style={{
         height: '100vh',
-        background: 'linear-gradient(135deg, #e0e7ff 0%, #f3f4f6 50%, #ede9fe 100%)',
-        position: 'relative',
+        background: '#f3f4f6',
       }}
     >
-      <div
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: 'radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.1), transparent 50%), radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1), transparent 50%)',
-        }}
-      />
       <Flex
         vertical
         className='glass-card fade-in'
@@ -67,8 +56,6 @@ const RegisterPage = () => {
           width: '420px',
           maxWidth: '90%',
           padding: '3rem',
-          position: 'relative',
-          zIndex: 1,
         }}
       >
         <h1
@@ -129,7 +116,7 @@ const RegisterPage = () => {
                 boxShadow: '0 4px 12px rgba(99, 102, 241, 0.3)',
               }}
             >
-              {isLoading && <SpinnerIcon className='spin' weight='bold' />}
+              {isLoading && <Spinner className='spin' size={18} weight="bold" />}
               Register
             </Button>
           </Flex>

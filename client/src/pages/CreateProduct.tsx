@@ -1,19 +1,20 @@
-import { Button, Col, Flex, Row } from 'antd';
-import { FieldValues, useForm } from 'react-hook-form';
-import CustomInput from '../components/CustomInput';
-import toastMessage from '../lib/toastMessage';
-import { useGetAllBrandsQuery } from '../redux/features/management/brandApi';
-import { useGetAllCategoriesQuery } from '../redux/features/management/categoryApi';
-import { useCreateNewProductMutation } from '../redux/features/management/productApi';
-import { useGetAllSellerQuery } from '../redux/features/management/sellerApi';
-import { ICategory } from '../types/product.types';
-import CreateSeller from '../components/product/CreateSeller';
-import CreateCategory from '../components/product/CreateCategory';
-import CreateBrand from '../components/product/CreateBrand';
-import { SpinnerIcon } from '@phosphor-icons/react';
+import { Button, Col, Flex, Row } from "antd";
+import { FieldValues, useForm } from "react-hook-form";
+import CustomInput from "../components/CustomInput";
+import toastMessage from "../lib/toastMessage";
+import { useGetAllBrandsQuery } from "../redux/features/management/brandApi";
+import { useGetAllCategoriesQuery } from "../redux/features/management/categoryApi";
+import { useCreateNewProductMutation } from "../redux/features/management/productApi";
+import { useGetAllSellerQuery } from "../redux/features/management/sellerApi";
+import { ICategory } from "../types/product.types";
+import CreateSeller from "../components/product/CreateSeller";
+import CreateCategory from "../components/product/CreateCategory";
+import CreateBrand from "../components/product/CreateBrand";
+import { Spinner } from "@phosphor-icons/react";
 
 const CreateProduct = () => {
-  const [createNewProduct, { isLoading: isCreatingProduct }] = useCreateNewProductMutation();
+  const [createNewProduct, { isLoading: isCreatingProduct }] =
+    useCreateNewProductMutation();
   const { data: categories } = useGetAllCategoriesQuery(undefined);
   const { data: sellers } = useGetAllSellerQuery(undefined);
   const { data: brands } = useGetAllBrandsQuery(undefined);
@@ -30,18 +31,18 @@ const CreateProduct = () => {
     payload.price = Number(data.price);
     payload.stock = Number(data.stock);
 
-    if (payload.size === '') {
+    if (payload.size === "") {
       delete payload.size;
     }
 
     try {
       const res = await createNewProduct(payload).unwrap();
       if (res.statusCode === 201) {
-        toastMessage({ icon: 'success', text: res.message });
+        toastMessage({ icon: "success", text: res.message });
         reset();
       }
     } catch (error: any) {
-      toastMessage({ icon: 'error', text: error.data.message });
+      toastMessage({ icon: "error", text: error.data.message });
     }
   };
 
@@ -50,72 +51,74 @@ const CreateProduct = () => {
       <Row
         gutter={30}
         style={{
-          height: 'calc(100vh - 6rem)',
-          overflow: 'auto',
+          height: "calc(100vh - 6rem)",
+          overflow: "auto",
         }}
       >
         <Col
           xs={{ span: 24 }}
           lg={{ span: 14 }}
           style={{
-            display: 'flex',
+            display: "flex",
           }}
         >
-          <Flex
-            vertical
-            style={{
-              width: '100%',
-              padding: '1rem 2rem',
-              border: '1px solid #164863',
-              borderRadius: '.6rem',
-            }}
+          <div
+            className="glass-card"
+            style={{ width: "100%", padding: "2rem" }}
           >
             <h1
               style={{
-                marginBottom: '.8rem',
-                fontWeight: '900',
-                textAlign: 'center',
-                textTransform: 'uppercase',
+                marginBottom: "1.5rem",
+                fontWeight: "700",
+                textAlign: "center",
+                textTransform: "uppercase",
+                background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+                fontSize: "1.75rem",
               }}
             >
               Add New Product
             </h1>
             <form onSubmit={handleSubmit(onSubmit)}>
               <CustomInput
-                name='name'
+                name="name"
                 errors={errors}
-                label='Name'
+                label="Name"
                 register={register}
                 required={true}
               />
               <CustomInput
                 errors={errors}
-                label='Price'
-                type='number'
-                name='price'
+                label="Price"
+                type="number"
+                name="price"
                 register={register}
                 required={true}
               />
               <CustomInput
                 errors={errors}
-                label='Stock'
-                type='number'
-                name='stock'
+                label="Stock"
+                type="number"
+                name="stock"
                 register={register}
                 required={true}
               />
               <Row>
                 <Col xs={{ span: 23 }} lg={{ span: 6 }}>
-                  <label htmlFor='Size' className='label'>
+                  <label htmlFor="Size" className="label">
                     Seller
                   </label>
                 </Col>
                 <Col xs={{ span: 23 }} lg={{ span: 18 }}>
                   <select
-                    {...register('seller', { required: true })}
-                    className={`input-field ${errors['seller'] ? 'input-field-error' : ''}`}
+                    {...register("seller", { required: true })}
+                    className={`input-field ${
+                      errors["seller"] ? "input-field-error" : ""
+                    }`}
                   >
-                    <option value=''>Select Seller*</option>
+                    <option value="">Select Seller*</option>
                     {sellers?.data.map((item: ICategory) => (
                       <option value={item._id}>{item.name}</option>
                     ))}
@@ -125,16 +128,18 @@ const CreateProduct = () => {
 
               <Row>
                 <Col xs={{ span: 23 }} lg={{ span: 6 }}>
-                  <label htmlFor='Size' className='label'>
+                  <label htmlFor="Size" className="label">
                     Category
                   </label>
                 </Col>
                 <Col xs={{ span: 23 }} lg={{ span: 18 }}>
                   <select
-                    {...register('category', { required: true })}
-                    className={`input-field ${errors['category'] ? 'input-field-error' : ''}`}
+                    {...register("category", { required: true })}
+                    className={`input-field ${
+                      errors["category"] ? "input-field-error" : ""
+                    }`}
                   >
-                    <option value=''>Select Category*</option>
+                    <option value="">Select Category*</option>
                     {categories?.data.map((item: ICategory) => (
                       <option value={item._id}>{item.name}</option>
                     ))}
@@ -144,16 +149,18 @@ const CreateProduct = () => {
 
               <Row>
                 <Col xs={{ span: 23 }} lg={{ span: 6 }}>
-                  <label htmlFor='Size' className='label'>
+                  <label htmlFor="Size" className="label">
                     Brand
                   </label>
                 </Col>
                 <Col xs={{ span: 23 }} lg={{ span: 18 }}>
                   <select
-                    {...register('brand')}
-                    className={`input-field ${errors['brand'] ? 'input-field-error' : ''}`}
+                    {...register("brand")}
+                    className={`input-field ${
+                      errors["brand"] ? "input-field-error" : ""
+                    }`}
                   >
-                    <option value=''>Select brand</option>
+                    <option value="">Select brand</option>
                     {brands?.data.map((item: ICategory) => (
                       <option value={item._id}>{item.name}</option>
                     ))}
@@ -161,53 +168,68 @@ const CreateProduct = () => {
                 </Col>
               </Row>
 
-              <CustomInput label='Description' name='description' register={register} />
+              <CustomInput
+                label="Description"
+                name="description"
+                register={register}
+              />
 
               <Row>
                 <Col xs={{ span: 23 }} lg={{ span: 6 }}>
-                  <label htmlFor='Size' className='label'>
+                  <label htmlFor="Size" className="label">
                     Size
                   </label>
                 </Col>
                 <Col xs={{ span: 23 }} lg={{ span: 18 }}>
-                  <select className={`input-field`} {...register('size')}>
-                    <option value=''>Select Product Size</option>
-                    <option value='SMALL'>Small</option>
-                    <option value='MEDIUM'>Medium</option>
-                    <option value='LARGE'>Large</option>
+                  <select className={`input-field`} {...register("size")}>
+                    <option value="">Select Product Size</option>
+                    <option value="SMALL">Small</option>
+                    <option value="MEDIUM">Medium</option>
+                    <option value="LARGE">Large</option>
                   </select>
                 </Col>
               </Row>
-              <Flex justify='center'>
+              <Flex justify="center" style={{ marginTop: "1.5rem" }}>
                 <Button
-                  htmlType='submit'
-                  type='primary'
+                  htmlType="submit"
+                  type="primary"
                   disabled={isCreatingProduct}
-                  style={{ textTransform: 'uppercase', fontWeight: 'bold' }}
+                  className="gradient-bg"
+                  style={{
+                    textTransform: "uppercase",
+                    fontWeight: "bold",
+                    borderRadius: "12px",
+                    height: "44px",
+                    padding: "0 2rem",
+                    boxShadow: "0 4px 12px rgba(99, 102, 241, 0.3)",
+                    border: "none",
+                  }}
                 >
-                  {isCreatingProduct && <SpinnerIcon className='spin' weight='bold' />}
+                  {isCreatingProduct && (
+                    <Spinner className="spin" size={18} weight="bold" />
+                  )}
                   Add Product
                 </Button>
               </Flex>
             </form>
-          </Flex>
+          </div>
         </Col>
         <Col xs={{ span: 24 }} lg={{ span: 10 }}>
-          <Flex
-            vertical
+          <div
+            className="glass-card"
             style={{
-              width: '100%',
-              height: '100%',
-              padding: '1rem 2rem',
-              border: '1px solid #164863',
-              borderRadius: '.6rem',
-              justifyContent: 'space-around',
+              width: "100%",
+              height: "100%",
+              padding: "2rem",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-around",
             }}
           >
             <CreateSeller />
             <CreateCategory />
             <CreateBrand />
-          </Flex>
+          </div>
         </Col>
       </Row>
     </>

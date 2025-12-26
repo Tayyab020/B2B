@@ -1,6 +1,6 @@
 import { Input } from 'antd';
 import { useEffect, useState } from 'react';
-import { SearchOutlined } from '@ant-design/icons';
+import { MagnifyingGlass } from '@phosphor-icons/react';
 
 interface SearchInputProps {
   setQuery: React.Dispatch<
@@ -33,13 +33,12 @@ const SearchInput = ({ setQuery, placeholder = 'Search…' }: SearchInputProps) 
         style={{
           minWidth: '300px',
           borderRadius: '12px',
-          background: 'rgba(255, 255, 255, 0.15)',
-          backdropFilter: 'blur(10px)',
-          border: '1px solid rgba(255, 255, 255, 0.2)',
+          background: '#ffffff',
+          border: '1px solid #d1d5db',
         }}
         placeholder={placeholder}
         onChange={(e) => setSearchTerm(e.target.value)}
-        prefix={<SearchOutlined style={{ color: '#6366f1' }} />}
+        prefix={<MagnifyingGlass size={18} weight="bold" style={{ color: '#6366f1' }} />}
       />
     </div>
   );

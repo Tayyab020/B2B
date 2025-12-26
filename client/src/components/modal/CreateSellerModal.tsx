@@ -3,7 +3,7 @@ import { FieldValues, useForm } from 'react-hook-form';
 import CustomInput from '../CustomInput';
 import { useCreateSellerMutation } from '../../redux/features/management/sellerApi';
 import toastMessage from '../../lib/toastMessage';
-import { SpinnerIcon } from '@phosphor-icons/react';
+import { Spinner } from '@phosphor-icons/react';
 
 interface CreateSellerModalProps {
   openModal: boolean;
@@ -70,7 +70,7 @@ const CreateSellerModal = ({ openModal, setOpenModal }: CreateSellerModalProps) 
           />
           <Flex justify='center' style={{ margin: '1rem' }}>
             <Button key='submit' type='primary' htmlType='submit' disabled={isLoading}>
-              {isLoading && <SpinnerIcon className='spin' weight='bold' />}
+              {isLoading && <Spinner className='spin' size={18} weight="bold" />}
               Create Seller
             </Button>
           </Flex>

@@ -64,9 +64,8 @@ export default function DailyChart() {
         <YAxis stroke='#6366f1' />
         <Tooltip
           contentStyle={{
-            background: 'rgba(255, 255, 255, 0.9)',
-            backdropFilter: 'blur(10px)',
-            border: '1px solid rgba(99, 102, 241, 0.2)',
+            background: '#ffffff',
+            border: '1px solid #e5e7eb',
             borderRadius: '8px',
           }}
         />

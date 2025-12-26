@@ -22,6 +22,23 @@ class PurchaseServices extends BaseServices<any> {
   }
 
   /**
+   * Update purchase and recalculate totalPrice
+   */
+  async update(id: string, payload: any) {
+    await this._isExists(id);
+    
+    // If unitPrice or quantity is being updated, recalculate totalPrice
+    if (payload.unitPrice !== undefined || payload.quantity !== undefined) {
+      const existingPurchase = await this.model.findById(id);
+      const unitPrice = payload.unitPrice ?? existingPurchase?.unitPrice ?? 0;
+      const quantity = payload.quantity ?? existingPurchase?.quantity ?? 0;
+      payload.totalPrice = unitPrice * quantity;
+    }
+    
+    return this.model.findByIdAndUpdate(id, payload, { new: true, runValidators: true });
+  }
+
+  /**
    * Read all category of user
    */
   async getAll(userId: string, query: Record<string, unknown>) {

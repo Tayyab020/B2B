@@ -1,4 +1,4 @@
-import { DeleteFilled, EditFilled } from '@ant-design/icons';
+import { Trash, Pencil } from '@phosphor-icons/react';
 import type { PaginationProps, TableColumnsType } from 'antd';
 import { Button, Flex, Modal, Pagination, Table } from 'antd';
 import { useState } from 'react';
@@ -171,19 +171,13 @@ const DeleteModal = ({ id }: { id: string }) => {
           border: 'none',
         }}
       >
-        <DeleteFilled />
+        <Trash size={16} weight="bold" />
       </Button>
       <Modal
         title='Delete Seller'
         open={isModalOpen}
         onCancel={handleCancel}
         footer={null}
-        styles={{
-          content: {
-            background: 'rgba(255, 255, 255, 0.1)',
-            backdropFilter: 'blur(20px)',
-          },
-        }}
       >
         <div style={{ textAlign: 'center', padding: '2rem' }}>
           <h2 style={{ color: '#1f2937', marginBottom: '0.5rem' }}>
@@ -197,9 +191,8 @@ const DeleteModal = ({ id }: { id: string }) => {
               onClick={handleCancel}
               type='primary'
               style={{
-                background: 'rgba(255, 255, 255, 0.2)',
-                backdropFilter: 'blur(10px)',
-                border: '1px solid rgba(255, 255, 255, 0.3)',
+                background: '#ffffff',
+                border: '1px solid #d1d5db',
                 borderRadius: '12px',
                 height: '40px',
                 padding: '0 1.5rem',

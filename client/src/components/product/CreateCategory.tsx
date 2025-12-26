@@ -2,7 +2,7 @@ import { Button, Flex } from 'antd';
 import { useState } from 'react';
 import { useCreateCategoryMutation } from '../../redux/features/management/categoryApi';
 import toastMessage from '../../lib/toastMessage';
-import { SpinnerIcon } from '@phosphor-icons/react';
+import { Spinner } from '@phosphor-icons/react';
 
 const CreateCategory = () => {
   const [createCategory, { isLoading }] = useCreateCategoryMutation();
@@ -54,7 +54,7 @@ const CreateCategory = () => {
         disabled={isLoading}
         style={{ textTransform: 'uppercase', fontWeight: 'bold' }}
       >
-        {isLoading && <SpinnerIcon className='spin' weight='bold' />}
+        {isLoading && <Spinner className='spin' size={18} weight="bold" />}
         Create Category
       </Button>
     </Flex>

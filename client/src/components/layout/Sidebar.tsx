@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {Outlet, useNavigate} from 'react-router-dom';
 import {Button, Layout, Menu} from 'antd';
-import {LogoutOutlined} from '@ant-design/icons';
+import {SignOut} from '@phosphor-icons/react';
 import {sidebarItems} from '../../constant/sidebarItems';
 import {useAppDispatch} from '../../redux/hooks';
 import {logoutUser} from '../../redux/services/authSlice';
@@ -33,10 +33,8 @@ const Sidebar = () => {
         }}
         width='240px'
         style={{
-          background: 'linear-gradient(180deg, rgba(99, 102, 241, 0.95), rgba(139, 92, 246, 0.95))',
-          backdropFilter: 'blur(10px)',
-          WebkitBackdropFilter: 'blur(10px)',
-          borderRight: '1px solid rgba(255, 255, 255, 0.18)',
+          background: 'linear-gradient(180deg, #6366f1, #8b5cf6)',
+          borderRight: '1px solid #e5e7eb',
           position: 'relative',
           boxShadow: '4px 0 16px rgba(99, 102, 241, 0.2)',
         }}
@@ -84,11 +82,9 @@ const Sidebar = () => {
               type='primary'
               style={{
                 width: '100%',
-                background: 'rgba(255, 255, 255, 0.2)',
-                backdropFilter: 'blur(10px)',
-                WebkitBackdropFilter: 'blur(10px)',
-                border: '1px solid rgba(255, 255, 255, 0.3)',
-                color: '#fff',
+                background: '#ffffff',
+                border: '1px solid #e5e7eb',
+                color: '#6366f1',
                 fontWeight: 600,
                 textTransform: 'uppercase',
                 height: '44px',
@@ -98,24 +94,24 @@ const Sidebar = () => {
               }}
               onClick={handleClick}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.3)';
+                e.currentTarget.style.background = '#f3f4f6';
                 e.currentTarget.style.transform = 'translateY(-2px)';
                 e.currentTarget.style.boxShadow = '0 6px 16px rgba(0, 0, 0, 0.2)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)';
+                e.currentTarget.style.background = '#ffffff';
                 e.currentTarget.style.transform = 'translateY(0)';
                 e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
               }}
             >
-              <LogoutOutlined />
+              <SignOut size={18} weight="bold" />
               Logout
             </Button>
           </div>
         )}
       </Sider>
       <Layout>
-        <Content style={{padding: '2rem', background: 'transparent'}}>
+        <Content style={{padding: '2rem', background: '#f3f4f6'}}>
           <div
             className='glass-card fade-in'
             style={{
